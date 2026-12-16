@@ -1,0 +1,17 @@
+# KosmoGrow Consulting
+
+> Small-business automation consulting from KosmoGrow. Not just organic gardening for more than
+> a decade: KosmoGrow is run by someone with a career in automation and custom solutions,
+> 25+ years in IT including 15 in security.
+> Prevention first, not incident response.
+
+## Pages
+
+- [Small-business automation consulting](https://consulting.kosmogrow.com/): what the service is,
+  how working together goes (starting with a free 30-minute look), service lines, a prevention
+  case study, and contact.
+- [KosmoGrow home](https://kosmogrow.com/): KosmoGrow's main site.
+
+## Contact
+
+- Email: hello@kosmogrow.com (free 30-minute look)
