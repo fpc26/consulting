@@ -1,7 +1,8 @@
 # KosmoGrow Consulting
 
 > Small-business automation consulting from KosmoGrow. Not just organic gardening for more than
-> a decade: KosmoGrow is run by someone with 25+ years in IT, including 15 in security.
+> a decade: KosmoGrow is run by someone with a career in automation and custom solutions,
+> 25+ years in IT including 15 in security.
 > Prevention first, not incident response.
 
 ## Pages
