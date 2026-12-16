@@ -208,10 +208,11 @@ section { padding: 3rem 0; }
 
 /* ── Consulting page additions (consulting.kosmogrow.com, Dec 15, 2026) ── */
 .kg-hero-note { margin: 1.25rem auto 0; max-width: 36rem; color: var(--kg-muted); font-size: .98rem; }
-.kg-hero-note a, .kg-cta-text a { display: inline-block; padding: .6rem 0; }
+/* In-text links stay inline so they flow inside the sentence (tap-target sizing is for nav and buttons only). */
+.kg-hero-note a, .kg-cta-text a { display: inline; padding: 0; }
 .kg-subhead { margin: 2.25rem 0 1rem; }
 .kg-note--spaced { margin-top: 1.5rem; }
-.kg-note a { display: inline-block; padding: .6rem 0; }
+.kg-note a { display: inline; padding: 0; }
 .kg-case ul { margin: 0 0 1rem; padding-left: 1.25rem; }
 .kg-case li { margin-bottom: .25rem; }
 .kg-who { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
