@@ -1,0 +1,234 @@
+/* KosmoGrow style kit — kosmogrow.css (v1, Dec 15, 2026)
+   Palette sources:
+   - kosmogrow.com home (repo fpc26/fpc26.github.io, index.html): background #060610,
+     emerald accents #34d399 / #10b981 / #6ee7b7, Inter font, slate text, star field.
+   - KosmoStream app (repo fpc26/KosmoStream, web/src/App.svelte + cards.css): night-sky
+     gradient #16213e -> #0a0f1f -> #050910, text #e9edf5, leaf green #62d394,
+     flower lavender #c4a4ff, cards rgba(255,255,255,.06) with 12px radius.
+   No web fonts beyond Inter (free, Google Fonts); system fonts are the fallback. */
+
+:root {
+  --kg-bg: #060610;            /* page background (kosmogrow.com) */
+  --kg-bg-deep: #050910;       /* KosmoStream deepest navy */
+  --kg-bg-lift: #0a0f1f;       /* KosmoStream theme colour */
+  --kg-night: #16213e;         /* KosmoStream gradient highlight */
+  --kg-surface: rgba(255, 255, 255, .05);
+  --kg-surface-2: rgba(255, 255, 255, .08);
+  --kg-border: rgba(255, 255, 255, .10);
+  --kg-border-strong: rgba(255, 255, 255, .16);
+  --kg-text: #e9edf5;          /* body text (KosmoStream) */
+  --kg-heading: #ffffff;
+  --kg-muted: #b6c3d5;         /* secondary text, AA on dark */
+  --kg-faint: #94a3b8;         /* captions, footer */
+  --kg-emerald: #34d399;       /* brand accent (kosmogrow.com) */
+  --kg-emerald-strong: #10b981;
+  --kg-emerald-soft: #6ee7b7;
+  --kg-leaf: #62d394;          /* KosmoStream leaf-day green */
+  --kg-lavender: #c4a4ff;      /* KosmoStream flower-day lavender, "cosmic" accent */
+  --kg-amber: #f2c94c;         /* KosmoStream space-weather tag; use for "hypothesis" labels */
+  --kg-gold: #c9a24a;          /* logo ring, gold side (sampled from logo-dark.jpg) */
+  --kg-gold-light: #dbac5e;    /* logo ring highlight */
+  --kg-sage: #7d8a3c;          /* logo sage/olive leaves */
+  --kg-galaxy: #473064;        /* logo deep purple galaxy */
+  --kg-cream: #ede2d8;         /* logo "Kosmo" lettering */
+  --kg-radius: 12px;
+  --kg-radius-lg: 16px;
+  --kg-max: 72rem;
+  --kg-font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--kg-bg);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(52, 211, 153, .07) 0%, transparent 55%),
+    radial-gradient(circle at 20% 20%, var(--kg-night) 0%, var(--kg-bg-lift) 35%, var(--kg-bg-deep) 100%);
+  background-attachment: fixed;
+  color: var(--kg-text);
+  font-family: var(--kg-font);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg, video { max-width: 100%; height: auto; }
+a { color: var(--kg-emerald); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--kg-emerald-soft); }
+:focus-visible { outline: 2px solid var(--kg-emerald); outline-offset: 3px; border-radius: 4px; }
+
+h1, h2, h3, h4 { color: var(--kg-heading); line-height: 1.2; margin: 0 0 .6em; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.1rem, 5.5vw, 3.6rem); font-weight: 800; }
+h2 { font-size: clamp(1.5rem, 3.2vw, 2.1rem); font-weight: 700; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0 0 1rem; }
+
+.kg-container { width: 100%; max-width: var(--kg-max); margin: 0 auto; padding: 0 1rem; }
+@media (min-width: 640px) { .kg-container { padding: 0 1.5rem; } }
+main { flex: 1 0 auto; }
+section { padding: 3rem 0; }
+@media (min-width: 768px) { section { padding: 4.5rem 0; } }
+
+.kg-skip {
+  position: absolute; left: -9999px; top: 0; z-index: 100;
+  padding: .5rem 1rem; background: var(--kg-emerald); color: #000; font-weight: 600; border-radius: 8px;
+}
+.kg-skip:focus { left: 1rem; top: 1rem; }
+
+/* ── Header ─────────────────────────────────── */
+.kg-header {
+  position: sticky; top: 0; z-index: 50;
+  border-bottom: 1px solid var(--kg-border);
+  background: rgba(6, 6, 16, .82);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.kg-nav { display: flex; align-items: center; justify-content: space-between; min-height: 4rem; gap: 1rem; }
+.kg-brand {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-size: 1.25rem; font-weight: 700; color: var(--kg-heading); text-decoration: none;
+}
+.kg-brand:hover { color: var(--kg-emerald); }
+.kg-logo { display: block; width: 40px; height: 40px; object-fit: contain; flex-shrink: 0; }
+.kg-brand-emoji { letter-spacing: .05em; }
+.kg-menu { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; list-style: none; margin: 0; padding: 0; }
+.kg-menu a {
+  display: inline-block; padding: .5rem .75rem; border-radius: 8px;
+  font-size: .9rem; font-weight: 500; color: #cbd5e1; text-decoration: none;
+}
+.kg-menu a:hover, .kg-menu a[aria-current="page"] { color: var(--kg-emerald); background: rgba(255, 255, 255, .05); }
+.kg-menu a.kg-menu-live { color: var(--kg-emerald); }
+.kg-menu-toggle {
+  display: none; background: none; border: 1px solid var(--kg-border-strong); border-radius: 8px;
+  color: var(--kg-text); padding: .4rem .6rem; font: inherit; cursor: pointer;
+}
+@media (max-width: 860px) {
+  .kg-menu-toggle { display: inline-block; }
+  .kg-menu { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch;
+             padding: .5rem 1rem 1rem; background: rgba(6, 6, 16, .97); border-bottom: 1px solid var(--kg-border); }
+  .kg-menu.open { display: flex; }
+}
+
+/* ── Hero ───────────────────────────────────── */
+.kg-hero { text-align: center; padding: 4rem 0 3rem; }
+.kg-hero p.kg-lead { max-width: 40rem; margin: 0 auto 2rem; color: var(--kg-muted); font-size: clamp(1.05rem, 2vw, 1.25rem); }
+.kg-pill {
+  display: inline-flex; align-items: center; gap: .5rem; margin-bottom: 1.25rem;
+  padding: .35rem .9rem; border-radius: 999px; font-size: .75rem; font-weight: 500;
+  text-transform: uppercase; letter-spacing: .08em;
+  color: var(--kg-emerald); background: rgba(52, 211, 153, .10); border: 1px solid rgba(52, 211, 153, .30);
+}
+.kg-gradient-text {
+  background: linear-gradient(135deg, #34d399 0%, #10b981 50%, #6ee7b7 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--kg-emerald);
+}
+.kg-hero-media { margin: 2.5rem auto 0; max-width: 56rem; border-radius: var(--kg-radius-lg); overflow: hidden;
+                 border: 1px solid var(--kg-border); background: var(--kg-surface); }
+.kg-hero-media img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+
+/* ── Buttons ────────────────────────────────── */
+.kg-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+.kg-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  min-height: 44px; padding: .7rem 1.4rem; border-radius: 10px;
+  font-weight: 600; font-size: .95rem; text-decoration: none; border: 1px solid transparent;
+  transition: background-color .2s, border-color .2s, transform .2s;
+}
+.kg-btn-primary { background: var(--kg-emerald); color: #04130c; }
+.kg-btn-primary:hover { background: var(--kg-emerald-soft); color: #04130c; }
+.kg-btn-ghost { border-color: rgba(52, 211, 153, .45); color: var(--kg-emerald); background: transparent; }
+.kg-btn-ghost:hover { background: rgba(52, 211, 153, .10); color: var(--kg-emerald-soft); }
+
+/* ── Cards / grids ──────────────────────────── */
+.kg-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+@media (min-width: 640px) { .kg-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .kg-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.kg-card {
+  position: relative; padding: 1.25rem 1.25rem 1.25rem; border-radius: var(--kg-radius);
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .10);
+}
+.kg-card--accent { border-top: 3px solid var(--kg-emerald); }
+.kg-card p:last-child { margin-bottom: 0; }
+.kg-card-icon { font-size: 1.5rem; line-height: 1; display: block; margin-bottom: .6rem; }
+
+/* ── Status / hypothesis labels ─────────────── */
+.kg-label {
+  display: inline-block; padding: 0 .6rem; border-radius: 999px; line-height: 1.6;
+  font-size: .78rem; font-weight: 700; letter-spacing: .01em;
+}
+.kg-label--hypothesis { color: #ffe6a1; background: rgba(242, 201, 76, .14); border: 1px solid rgba(242, 201, 76, .5); }
+.kg-label--rnd        { color: #d9c6ff; background: rgba(196, 164, 255, .14); border: 1px solid rgba(196, 164, 255, .5); }
+.kg-label--tested     { color: #b8f2c8; background: rgba(98, 211, 148, .14); border: 1px solid rgba(98, 211, 148, .5); }
+.kg-note {
+  padding: 1rem 1.25rem; border-radius: var(--kg-radius);
+  background: rgba(242, 201, 76, .06); border: 1px solid rgba(242, 201, 76, .28); color: var(--kg-text);
+  font-size: .95rem;
+}
+
+/* ── Steps ──────────────────────────────────── */
+.kg-steps { counter-reset: kg-step; list-style: none; padding: 0; margin: 0; display: grid; gap: .9rem; }
+.kg-steps li { counter-increment: kg-step; position: relative; padding-left: 2.6rem; }
+.kg-steps li::before {
+  content: counter(kg-step); position: absolute; left: 0; top: .05rem;
+  width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 700; font-size: .9rem; color: var(--kg-emerald);
+  background: rgba(52, 211, 153, .12); border: 1px solid rgba(52, 211, 153, .35);
+}
+
+/* ── CTA band ───────────────────────────────── */
+.kg-cta { text-align: center; padding: 2.5rem 1.25rem; border-radius: var(--kg-radius-lg);
+          background: var(--kg-surface); border: 1px solid var(--kg-border); }
+
+/* ── Footer ─────────────────────────────────── */
+.kg-footer { border-top: 1px solid var(--kg-border); padding: 2.5rem 0 1.5rem; margin-top: 3rem; color: var(--kg-faint); font-size: .9rem; }
+.kg-footer-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+@media (min-width: 768px) { .kg-footer-grid { grid-template-columns: 2fr 1fr 1fr; } }
+.kg-footer .kg-footer-heading { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--kg-muted); margin-bottom: .6rem; }
+.kg-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.kg-footer a { color: #cbd5e1; text-decoration: none; }
+.kg-footer a:hover { color: var(--kg-emerald); }
+.kg-footer-bottom { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--kg-border);
+                    display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; font-size: .8rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ── Logo accents (added Dec 15, 2026 with Francesco's logo) ──
+   Gold for small decorative details only; emerald stays the action colour (buttons, links). */
+.kg-hero h1::after {
+  content: ''; display: block; width: 72px; height: 2px; margin: 1.1rem auto 0; border-radius: 2px;
+  background: linear-gradient(90deg, var(--kg-gold), var(--kg-sage));
+}
+.kg-eyebrow-gold { color: var(--kg-gold-light); }
+.kg-divider-gold { border: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--kg-gold), transparent); margin: 2rem 0; }
+
+/* ── Consulting page additions (consulting.kosmogrow.com, Dec 15, 2026) ── */
+.kg-hero-note { margin: 1.25rem auto 0; max-width: 36rem; color: var(--kg-muted); font-size: .98rem; }
+.kg-hero-note a, .kg-cta-text a { display: inline-block; padding: .6rem 0; }
+.kg-subhead { margin: 2.25rem 0 1rem; }
+.kg-note--spaced { margin-top: 1.5rem; }
+.kg-note a { display: inline-block; padding: .6rem 0; }
+.kg-case ul { margin: 0 0 1rem; padding-left: 1.25rem; }
+.kg-case li { margin-bottom: .25rem; }
+.kg-who { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+.kg-who picture { flex: 0 0 auto; }
+.kg-who img { display: block; width: 96px; height: 96px; }
+.kg-who p { flex: 1 1 16rem; margin: 0; font-size: 1.05rem; }
+.kg-cta-text { color: var(--kg-muted); max-width: 36rem; margin: 0 auto 1.25rem; }
+.kg-fine { padding-top: 0; }
+.kg-fine-heading { font-size: 1.15rem; }
+.kg-fine-list { color: var(--kg-faint); font-size: .95rem; padding-left: 1.25rem; margin: 0; }
+.kg-fine-list li { margin-bottom: .35rem; }
+
+/* Tap targets: at least 44px tall for header/footer links (phones first). */
+.kg-brand { min-height: 44px; }
+.kg-menu-toggle { min-height: 44px; min-width: 44px; padding: .5rem .8rem; }
+.kg-menu a { display: flex; align-items: center; min-height: 44px; }
+.kg-footer ul a { display: inline-flex; align-items: center; min-height: 44px; }
+.kg-menu a { justify-content: center; min-width: 44px; }
+.kg-skip { min-height: 44px; }
+.kg-footer ul a { min-width: 44px; }
