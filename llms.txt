@@ -1,7 +1,7 @@
 # KosmoGrow Consulting
 
-> Small-business automation consulting from KosmoGrow: KosmoGrow helps small-business owners
-> set up and run their own Grok bots, with 25+ years in IT, including 15 in security.
+> Small-business automation consulting from KosmoGrow. Not just organic gardening for more than
+> a decade: KosmoGrow is run by someone with 25+ years in IT, including 15 in security.
 > Prevention first, not incident response.
 
 ## Pages
