@@ -197,7 +197,7 @@ section { padding: 3rem 0; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
-/* ── Logo accents (added Dec 15, 2026 with Francesco's logo) ──
+/* ── Logo accents (added Dec 15, 2026 with the KosmoGrow logo) ──
    Gold for small decorative details only; emerald stays the action colour (buttons, links). */
 .kg-hero h1::after {
   content: ''; display: block; width: 72px; height: 2px; margin: 1.1rem auto 0; border-radius: 2px;

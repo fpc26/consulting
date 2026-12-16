@@ -1,6 +1,6 @@
 # KosmoGrow Consulting
 
-> Small-business automation consulting from KosmoGrow: Francesco helps small-business owners
+> Small-business automation consulting from KosmoGrow: KosmoGrow helps small-business owners
 > set up and run their own Grok bots, with 25+ years in IT, including 15 in security.
 > Prevention first, not incident response.
 
