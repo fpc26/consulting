@@ -38,7 +38,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+/* Leave room for the sticky header (65px tall) when jumping to an in-page anchor such as #how. */
+html { scroll-behavior: smooth; scroll-padding-top: 5.25rem; }
 body {
   margin: 0;
   min-height: 100vh;
